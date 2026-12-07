@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Cloud Box: файлы, REST API и ИИ-ассистент">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#06172a"/><stop offset="1" stop-color="#0a2a47"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00afca"/><stop offset="1" stop-color="#6fdcec"/></linearGradient>
+    <style>
+      text { font-family: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; fill: #f4eddf; }
+      .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+      .muted { fill: #8fa6bb; }
+      .panel { fill: #0d2640; stroke: rgba(244,237,223,.14); }
+    </style>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1040" cy="90" r="220" fill="#00afca" opacity=".10"/>
+
+  <!-- верхняя панель -->
+  <rect x="40" y="36" width="1120" height="72" rx="18" class="panel"/>
+  <path d="M86 84a16 16 0 0 1 2-31 22 22 0 0 1 42 6 14 14 0 0 1-2 25z" fill="url(#bar)" transform="translate(0 -2) scale(.9) translate(8 6)"/>
+  <text x="140" y="80" font-size="28" font-weight="800">Cloud Box</text>
+  <rect x="860" y="52" width="130" height="40" rx="12" fill="#f2c14e"/>
+  <text x="925" y="79" font-size="17" font-weight="800" text-anchor="middle" style="fill:#2a1a00">Загрузить</text>
+  <rect x="1004" y="52" width="140" height="40" rx="12" fill="none" stroke="rgba(244,237,223,.3)"/>
+  <text x="1074" y="79" font-size="17" font-weight="700" text-anchor="middle">REST API</text>
+
+  <!-- список файлов -->
+  <rect x="40" y="132" width="680" height="440" rx="18" class="panel"/>
+  <text x="68" y="174" font-size="20" font-weight="800">Мои файлы</text>
+  <g font-size="18">
+    <rect x="60" y="198" width="640" height="56" rx="12" fill="rgba(0,175,202,.14)"/>
+    <text x="84" y="233">📄  notes.txt</text><text x="560" y="233" class="muted">2 КБ</text>
+    <text x="84" y="291">📄  api_script.txt</text><text x="560" y="291" class="muted">4 КБ</text>
+    <text x="84" y="349">🖼  diagram.png</text><text x="560" y="349" class="muted">312 КБ</text>
+    <text x="84" y="407">📦  project.zip</text><text x="560" y="407" class="muted">8,4 МБ</text>
+    <text x="84" y="465">📄  report.docx</text><text x="560" y="465" class="muted">96 КБ</text>
+  </g>
+  <rect x="68" y="520" width="360" height="12" rx="6" fill="rgba(244,237,223,.12)"/>
+  <rect x="68" y="520" width="210" height="12" rx="6" fill="url(#bar)"/>
+  <text x="446" y="531" font-size="15" class="muted">Хранилище</text>
+
+  <!-- API -->
+  <rect x="744" y="132" width="416" height="210" rx="18" class="panel"/>
+  <text x="770" y="172" font-size="20" font-weight="800">REST API</text>
+  <g class="mono" font-size="15">
+    <text x="770" y="208" style="fill:#6fdcec">GET</text><text x="822" y="208">/api/files</text>
+    <text x="770" y="240" style="fill:#f2c14e">POST</text><text x="822" y="240">/api/upload</text>
+    <text x="770" y="272" style="fill:#6fdcec">GET</text><text x="822" y="272">/api/files/{id}</text>
+    <text x="770" y="304" style="fill:#ff6b57">DELETE</text><text x="842" y="304">/api/files/{id}</text>
+  </g>
+
+  <!-- ИИ-ассистент -->
+  <rect x="744" y="366" width="416" height="206" rx="18" class="panel"/>
+  <text x="770" y="406" font-size="20" font-weight="800">ИИ-ассистент</text>
+  <rect x="770" y="424" width="300" height="48" rx="14" fill="rgba(244,237,223,.1)"/>
+  <text x="788" y="455" font-size="16">Напиши скрипт загрузки файла</text>
+  <rect x="790" y="484" width="350" height="64" rx="14" fill="rgba(0,175,202,.22)"/>
+  <text x="808" y="512" font-size="16">Готово. Предпросмотр правки</text>
+  <text x="808" y="535" font-size="16">.txt файла — нажми «Применить».</text>
+
+  <!-- нижняя полоса -->
+  <rect x="40" y="600" width="1120" height="160" rx="18" class="panel"/>
+  <text x="68" y="644" font-size="20" font-weight="800">Python · Flask · HTML · CSS · JavaScript</text>
+  <g font-size="18">
+    <rect x="68" y="672" width="300" height="52" rx="26" fill="none" stroke="#00afca" stroke-width="2"/>
+    <text x="218" y="705" text-anchor="middle">Облачное хранилище</text>
+    <rect x="388" y="672" width="300" height="52" rx="26" fill="none" stroke="#f2c14e" stroke-width="2"/>
+    <text x="538" y="705" text-anchor="middle">REST API для проектов</text>
+    <rect x="708" y="672" width="300" height="52" rx="26" fill="none" stroke="#a259ff" stroke-width="2"/>
+    <text x="858" y="705" text-anchor="middle">ИИ-помощник для скриптов</text>
+  </g>
+</svg>

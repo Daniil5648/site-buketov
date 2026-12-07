@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каркас интерактивной презентации специальности «Программное обеспечение».">
+    <meta name="theme-color" content="#04101d">
+    <title>Программное обеспечение | Каркас презентации</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@300;500;700;900&amp;display=swap" rel="stylesheet">
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("po-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        // The default theme remains available when storage is blocked.
+      }
+    </script>
+    <link rel="stylesheet" href="/src/styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" data-i18n="skipLink">Перейти к основному содержанию</a>
+
+    <div class="loader" id="loader" role="status" aria-live="polite">
+      <svg class="loader-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <path d="M8 32c0-12 8-20 20-20h8c12 0 20 8 20 20s-8 20-20 20h-8C16 52 8 44 8 32Z"></path>
+        <path d="M20 20c6 0 6 24 12 24s6-24 12-24"></path>
+        <circle cx="20" cy="20" r="3"></circle><circle cx="44" cy="20" r="3"></circle>
+        <circle cx="20" cy="44" r="3"></circle><circle cx="44" cy="44" r="3"></circle>
+      </svg>
+      <span class="loader-line" aria-hidden="true"></span>
+      <span class="sr-only" data-i18n="loading">Загрузка сцены</span>
+    </div>
+
+    <header class="topbar topbar--overlay" id="topbar">
+      <a class="brand" href="#hero">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M7 24c0-9 6-15 15-15h4c9 0 15 6 15 15s-6 15-15 15h-4C13 39 7 33 7 24Z"></path>
+          <path d="M16 16c4 0 4 16 8 16s4-16 8-16"></path>
+          <circle cx="16" cy="16" r="2.5"></circle><circle cx="32" cy="16" r="2.5"></circle>
+          <circle cx="16" cy="32" r="2.5"></circle><circle cx="32" cy="32" r="2.5"></circle>
+        </svg>
+        <span class="brand-copy">
+          <strong data-i18n="brandTitle">Программное обеспечение</strong>
+          <small data-i18n="brandSubtitle">интерактивная презентация</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainnav" aria-label="Разделы презентации" data-i18n-aria="mainNavLabel">
+        <a href="#intro" data-section-link data-i18n="navIntro">Мир технологий</a>
+        <a href="#directions" data-section-link data-i18n="navDirections">Направления</a>
+        <a href="#works" data-section-link data-i18n="navWorks">Работы</a>
+        <a href="#create" data-section-link data-i18n="navCreate">QR-код</a>
+        <a href="#future" data-section-link data-i18n="navFuture">Будущее</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="language-switch" role="group" aria-label="Выбор языка" data-i18n-aria="languageLabel">
+          <button type="button" data-language="ru" aria-pressed="true">РУС</button>
+          <button type="button" data-language="kk" aria-pressed="false">ҚАЗ</button>
+        </div>
+        <button class="theme-toggle" type="button" aria-label="Включить тёмную тему" data-theme-toggle>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+        <button class="menu-toggle" type="button" aria-controls="mainnav" aria-expanded="false" aria-label="Открыть меню" data-menu-toggle>
+          <span class="menu-toggle__text">Меню</span>
+          <span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+    <nav class="side-nav" aria-label="Навигация по разделам" data-i18n-aria="sideNavLabel">
+      <a href="#intro" data-section-link aria-label="Мир технологий" data-i18n-aria="navIntro"><span data-i18n="navIntro">Мир технологий</span><i aria-hidden="true"></i></a>
+      <a href="#directions" data-section-link aria-label="Направления" data-i18n-aria="navDirections"><span data-i18n="navDirections">Направления</span><i aria-hidden="true"></i></a>
+      <a href="#works" data-section-link aria-label="Работы" data-i18n-aria="navWorks"><span data-i18n="navWorks">Работы</span><i aria-hidden="true"></i></a>
+      <a href="#create" data-section-link aria-label="QR-код" data-i18n-aria="navCreate"><span data-i18n="navCreate">QR-код</span><i aria-hidden="true"></i></a>
+      <a href="#future" data-section-link aria-label="Будущее" data-i18n-aria="navFuture"><span data-i18n="navFuture">Будущее</span><i aria-hidden="true"></i></a>
+    </nav>
+
+    <main id="main-content" tabindex="-1">
+      <section class="hero" id="hero" aria-labelledby="hero-title">
+        <canvas class="tech-canvas" id="techCanvas" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="hero-content">
+          <p class="hero-kicker" data-i18n="heroKicker">ИНТЕРАКТИВНАЯ ПРЕЗЕНТАЦИЯ</p>
+          <h1 class="hero-title" id="hero-title">
+            <span data-i18n="heroTitleTop" data-hero-line>ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ:</span>
+            <strong data-i18n="heroTitleAccent" data-hero-line>СОЗДАЁМ ЦИФРОВОЕ БУДУЩЕЕ</strong>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">Специальность, направления подготовки и работы студентов</p>
+          <a class="button button--gold" href="#intro" data-i18n="heroCta">Начать презентацию</a>
+        </div>
+        <div class="hero-hint">
+          <span class="hero-hint__line" data-i18n="heroHint">Двигайте курсором по графу. Нажмите, чтобы запустить импульс.</span>
+          <div class="scene-controls">
+            <button class="scene-button scene-button--gold" type="button" data-scene-impulse data-i18n="impulseButton">Импульс</button>
+            <button class="scene-button" type="button" data-scene-toggle aria-pressed="false">Пауза</button>
+          </div>
+        </div>
+        <div class="ornament-band" aria-hidden="true"></div>
+      </section>
+
+    <section class="content-section intro-section" id="intro" aria-labelledby="intro-title">
+        <div class="section-shell">
+          <header class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker" data-i18n="introKicker">01 · 2 МИНУТЫ</p>
+              <h2 id="intro-title"><span data-i18n="introTitleTop">Мир цифровых</span><em data-i18n="introTitleAccent">технологий</em></h2>
+            </div>
+           <p class="section-lead" data-i18n="introLead">Программное обеспечение — это специальность по разработке сайтов, приложений, баз данных и цифровых сервисов: от проектирования интерфейса до написания и тестирования кода.</p>
+          </header>
+
+          <div class="intro-grid" data-reveal>
+            <article class="intro-card">
+              <span class="intro-card__number">01</span>
+              <h3 data-i18n="introCardHistoryTitle">История специальности</h3>
+              <p data-i18n="introCardHistoryText">Ранее в колледже велась подготовка по специальности «Информационные системы» (открыта примерно в 2008 году), а с 2021 года началась подготовка по специальности «Программное обеспечение».</p>
+            </article>
+            <article class="intro-card">
+              <span class="intro-card__number">02</span>
+              <h3 data-i18n="introCardGraduatesTitle">Более 3000 выпускников</h3>
+              <p data-i18n="introCardGraduatesText">За годы работы подготовлено свыше 3000 выпускников, которые успешно работают в IT-компаниях и цифровых проектах.</p>
+            </article>
+            <article class="intro-card">
+              <span class="intro-card__number">03</span>
+              <h3 data-i18n="introCardQualificationsTitle">Присваиваемые квалификации</h3>
+              <p data-i18n="introQualIs">4S06130105 — «Техник информационных систем»</p>
+              <p data-i18n="introQualWeb">3W06130102 — «Web дизайнер»</p>
+            </article>
+          </div>
+
+          <p class="responsible-line" data-reveal><strong data-i18n="introResponsibleLabel">Ответственная:</strong> <span data-i18n="introResponsible">Қуатова Е.Н., преподаватель кафедры «Общеобразовательных и технических дисциплин».</span></p>
+        </div>
+      </section>
+      <section class="content-section directions-section" id="directions" aria-labelledby="directions-title">
+        <div class="section-shell">
+          <header class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker" data-i18n="directionsKicker">02 · 4 МИНУТЫ</p>
+              <h2 id="directions-title"><span data-i18n="directionsTitleTop">Направления</span><em data-i18n="directionsTitleAccent">подготовки</em></h2>
+            </div>
+            <p class="section-lead" data-i18n="directionsLead">Студенты пробуют семь направлений и учатся выбирать инструмент под конкретную задачу.</p>
+          </header>
+
+          <ul class="tech-grid" data-reveal>
+            <li>
+              <button class="tech-card" type="button" aria-pressed="false" data-tech-card>
+                <span class="tech-card__inner">
+                  <span class="tech-card__face tech-card__front">
+                    <small>WEB</small><span class="tech-symbol tech-symbol--code" aria-hidden="true">&lt;/&gt;</span>
+                    <strong data-i18n="directionWeb">Веб-разработка</strong><span class="tech-stack" data-i18n="directionWebStack">HTML · CSS · JavaScript</span>
+                    <span data-i18n="flipHint">Нажмите, чтобы открыть описание</span>
+                  </span>
+                  <span class="tech-card__face tech-card__back">
+                    <small>WEB</small><strong data-i18n="directionWeb">Веб-разработка</strong>
+                    <span class="tech-stack" data-i18n="directionWebStack">HTML · CSS · JavaScript</span>
+                    <span data-i18n="directionWebText">Создают сайты и веб-приложения, работают со структурой, стилями и интерактивными элементами.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="tech-card" type="button" aria-pressed="false" data-tech-card>
+                <span class="tech-card__inner">
+                  <span class="tech-card__face tech-card__front">
+                    <small>UI</small><span class="tech-symbol tech-symbol--ui" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <strong data-i18n="directionDesign">Цифровой дизайн</strong><span class="tech-stack" data-i18n="directionDesignStack">Figma · Canva</span>
+                    <span data-i18n="flipHint">Нажмите, чтобы открыть описание</span>
+                  </span>
+                  <span class="tech-card__face tech-card__back">
+                    <small>UI</small><strong data-i18n="directionDesign">Цифровой дизайн</strong>
+                    <span class="tech-stack" data-i18n="directionDesignStack">Figma · Canva</span>
+                    <span data-i18n="directionDesignText">Проектируют интерфейсы, готовят графику и собирают макеты.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="tech-card" type="button" aria-pressed="false" data-tech-card>
+                <span class="tech-card__inner">
+                  <span class="tech-card__face tech-card__front">
+                    <small>3D</small><span class="tech-symbol tech-symbol--cube" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l18 10v20L24 44 6 34V14L24 4z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg></span>
+                    <strong data-i18n="directionThreeD">Трёхмерное моделирование</strong><span class="tech-stack" data-i18n="directionThreeDStack">3ds Max</span>
+                    <span data-i18n="flipHint">Нажмите, чтобы открыть описание</span>
+                  </span>
+                  <span class="tech-card__face tech-card__back">
+                    <small>3D</small><strong data-i18n="directionThreeD">Трёхмерное моделирование</strong>
+                    <span class="tech-stack" data-i18n="directionThreeDStack">3ds Max</span>
+                    <span data-i18n="directionThreeDText">Создают цифровые объекты, модели и визуализации.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="tech-card" type="button" aria-pressed="false" data-tech-card>
+                <span class="tech-card__inner">
+                  <span class="tech-card__face tech-card__front">
+                    <small>AI</small><span class="tech-symbol tech-symbol--deepseek" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 760 560" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M756,50 750,46 743,47 720,69 704,77 694,79 668,79 650,84 632,94 619,105 615,91 605,74 589,61 558,45 547,33 535,2 531,0 525,1 521,5 515,17 509,35 506,55 507,84 512,107 525,135 538,152 569,179 569,184 560,212 556,217 551,217 534,209 504,188 438,122 417,104 393,88 383,78 377,65 377,55 383,42 394,31 405,25 405,21 400,17 389,14 366,14 352,16 329,22 279,40 245,35 188,36 155,42 124,53 94,70 74,86 59,101 43,121 29,143 12,181 6,202 1,231 0,275 7,325 13,348 25,380 41,411 64,444 77,459 112,492 142,514 174,532 206,545 235,553 279,559 313,559 347,556 375,551 401,543 433,528 456,513 472,500 496,508 536,513 561,512 588,507 595,503 601,494 601,484 596,478 560,462 536,454 529,449 576,393 592,368 609,333 621,299 630,264 637,225 637,195 643,191 671,186 694,176 712,164 730,146 742,128 753,100 759,68 759,57zM402,262 411,261 417,266 418,273 414,279 405,281 400,278 397,270zM394,232 401,225 408,222 425,222 440,227 448,232 470,252 485,271 504,304 505,315 499,321 482,327 466,326 452,319 441,309 435,298 434,279 436,267 434,260 428,253 421,249 403,247 397,244 393,239zM51,209 55,205 62,202 84,199 112,200 139,205 173,215 195,224 220,237 245,253 277,279 304,307 333,345 374,406 403,442 429,468 463,494 457,496 421,496 403,493 385,487 369,478 332,449 297,425 269,410 259,407 250,408 246,413 246,425 249,435 263,461 261,469 254,475 239,479 219,477 200,471 178,458 147,434 123,410 107,390 85,354 66,310 57,279 50,237 49,215z"/></svg></span>
+                    <strong data-i18n="directionAi">Искусственный интеллект</strong><span class="tech-stack" data-i18n="directionAiStack">ИИ-инструменты</span>
+                    <span data-i18n="flipHint">Нажмите, чтобы открыть описание</span>
+                  </span>
+                  <span class="tech-card__face tech-card__back">
+                    <small>AI</small><strong data-i18n="directionAi">Искусственный интеллект</strong>
+                    <span class="tech-stack" data-i18n="directionAiStack">ИИ-инструменты</span>
+                    <span data-i18n="directionAiText">Решают практические задачи и создают цифровой контент с помощью современных ИИ-инструментов.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="tech-card" type="button" aria-pressed="false" data-tech-card>
+                <span class="tech-card__inner">
+                  <span class="tech-card__face tech-card__front">
+                    <small>DB</small><span class="tech-symbol tech-symbol--db" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 1280 624" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M487,261 480,302 481,332 486,358 502,397 522,426 542,446 569,465 603,480 664,490 1279,490 1279,412 673,412 634,407 605,395 581,374 569,356 560,330 559,299 566,273 578,252 598,232 623,218 651,212 673,213 697,220 716,231 733,247 743,261 753,284 756,307 835,307 833,283 824,249 813,225 797,201 763,168 746,157 709,141 672,134 634,135 597,144 569,157 541,177 518,201 502,225zM0,125 0,204 91,205 91,623 170,623 170,125zM384,163 360,220 348,280 348,343 360,402 384,459 417,508 454,546 484,569 507,583 539,598 571,609 615,618 665,623 1279,623 1279,542 673,542 645,540 591,530 549,513 512,488 480,456 451,411 441,387 432,354 428,314 429,290 439,241 461,193 481,165 504,141 549,109 596,90 643,82 691,84 735,95 773,113 803,134 828,158 857,198 869,222 879,251 884,274 887,307 968,307 966,270 958,230 942,185 923,149 898,114 870,84 834,55 797,33 743,12 682,1 623,2 592,7 559,16 507,39 454,76 417,114zM91,0 91,82 213,83 213,623 295,623 295,0z"/></svg></span>
+                    <strong data-i18n="directionDb">Работа с базами данных</strong><span class="tech-stack" data-i18n="directionDbStack">SQL · СУБД</span>
+                    <span data-i18n="flipHint">Нажмите, чтобы открыть описание</span>
+                  </span>
+                  <span class="tech-card__face tech-card__back">
+                    <small>DB</small><strong data-i18n="directionDb">Работа с базами данных</strong>
+                    <span class="tech-stack" data-i18n="directionDbStack">SQL · СУБД</span>
+                    <span data-i18n="directionDbText">Проектируют таблицы, хранят данные и находят нужные записи запросами.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="tech-card" type="button" aria-pressed="false" data-tech-card>
+                <span class="tech-card__inner">
+                  <span class="tech-card__face tech-card__front">
+                    <small>IT</small><span class="tech-symbol tech-symbol--it" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="12" y="12" width="24" height="24" rx="4" stroke="currentColor" stroke-width="2.5"/><path d="M20 5v7M28 5v7M20 36v7M28 36v7M5 20h7M5 28h7M36 20h7M36 28h7M18 24h12M24 18v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+                    <strong data-i18n="directionIt">Основы информационных технологий</strong><span class="tech-stack" data-i18n="directionItStack">ОС · сети · таблицы</span>
+                    <span data-i18n="flipHint">Нажмите, чтобы открыть описание</span>
+                  </span>
+                  <span class="tech-card__face tech-card__back">
+                    <small>IT</small><strong data-i18n="directionIt">Основы информационных технологий</strong>
+                    <span class="tech-stack" data-i18n="directionItStack">ОС · сети · таблицы</span>
+                    <span data-i18n="directionItText">Настраивают рабочие места, работают с файлами, сетью и таблицами.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button class="tech-card" type="button" aria-pressed="false" data-tech-card>
+                <span class="tech-card__inner">
+                  <span class="tech-card__face tech-card__front">
+                    <small>SEC</small><span class="tech-symbol tech-symbol--shield" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l16 6v12c0 10-6.5 17-16 21C14.5 39 8 32 8 22V10l16-6z"/><path d="M16 23.5l5.5 5.5L32 18"/></svg></span>
+                    <strong data-i18n="directionSecurity">Кибер-безопасность</strong><span class="tech-stack" data-i18n="directionSecurityStack">Защита данных</span>
+                    <span data-i18n="flipHint">Нажмите, чтобы открыть описание</span>
+                  </span>
+                  <span class="tech-card__face tech-card__back">
+                    <small>SEC</small><strong data-i18n="directionSecurity">Кибер-безопасность</strong>
+                    <span class="tech-stack" data-i18n="directionSecurityStack">Защита данных</span>
+                    <span data-i18n="directionSecurityText">Защищают учётные записи и данные, распознают угрозы и соблюдают правила безопасной работы.</span>
+                  </span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+     <section class="content-section works-section" id="works" aria-labelledby="works-title">
+        <div class="section-shell">
+          <header class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker" data-i18n="worksKicker">03 · 4–5 МИНУТ</p>
+              <h2 id="works-title"><span data-i18n="worksTitleTop">От идеи к</span><em data-i18n="worksTitleAccent">цифровому продукту</em></h2>
+            </div>
+            <p class="section-lead" data-i18n="worksLead">Шесть форматов показывают, как учебная задача превращается в проект, который можно открыть, посмотреть или протестировать.</p>
+          </header>
+
+          <div class="archive-filters" role="group" aria-label="Фильтр работ" data-i18n-aria="worksFilterLabel" data-reveal>
+            <button type="button" data-work-filter="all" aria-pressed="true" data-i18n="filterAll">Все</button>
+            <button type="button" data-work-filter="web" aria-pressed="false" data-i18n="filterWeb">Веб</button>
+            <button type="button" data-work-filter="ui" aria-pressed="false" data-i18n="filterDesign">Дизайн</button>
+            <button type="button" data-work-filter="3d" aria-pressed="false" data-i18n="filterThreeD">3D</button>
+            <button type="button" data-work-filter="ai" aria-pressed="false" data-i18n="filterAi">ИИ</button>
+          </div>
+
+          <div class="archive-grid" data-reveal>
+            <article class="archive-card" data-work-card data-work-type="web">
+              <div class="archive-thumb archive-thumb--web" style="padding:0;overflow:hidden;">
+                <img src="/works/1.jpg" alt="Информационный портал колледжа им. Ж.К. Букенова" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" />
+              </div>
+              <div class="archive-card__body">
+                <h3 data-i18n="workSiteTitle">Портал колледжа им. Ж.К. Букенова</h3>
+                <dl class="work-meta">
+                  <div><dt data-i18n="workMetaType">Тип</dt><dd data-i18n="workSiteType">Сайт</dd></div>
+                  <div><dt data-i18n="workMetaStack">Стек</dt><dd data-i18n="workSiteStack">HTML · CSS · JavaScript</dd></div>
+                  <div><dt data-i18n="workMetaAuthor">Автор / группа</dt><dd data-i18n="workSiteAuthor">Никита Кайрбеков, ПО-24</dd></div>
+                </dl>
+                <p data-i18n="workSiteText">Многостраничный веб-сайт колледжа с навигацией для абитуриентов и студентов, информацией о грантах и двуязычным интерфейсом.</p>
+              </div>
+            </article>
+
+            <article class="archive-card" data-work-card data-work-type="web">
+              <div class="archive-thumb archive-thumb--web" style="padding:0;overflow:hidden;">
+                <img src="/works/2.png" alt="Лендинг Дня открытых дверей 2026" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" />
+              </div>
+              <div class="archive-card__body">
+                <h3 data-i18n="workLandingTitle">Лендинг Дня открытых дверей 2026</h3>
+                <dl class="work-meta">
+                  <div><dt data-i18n="workMetaType">Тип</dt><dd data-i18n="workLandingType">Лендинг</dd></div>
+                  <div><dt data-i18n="workMetaStack">Стек</dt><dd data-i18n="workLandingStack">HTML · CSS · JavaScript</dd></div>
+                  <div><dt data-i18n="workMetaAuthor">Автор / группа</dt><dd data-i18n="workLandingAuthor">Никита Кайрбеков, ПО-24</dd></div>
+                </dl>
+                <p data-i18n="workLandingText">Промо-страница мероприятия с интерактивным таймером обратного отсчёта, программой воркшопов и онлайн-регистрацией гостей.</p>
+              </div>
+            </article>
+
+            <article class="archive-card" data-work-card data-work-type="ui">
+              <div class="archive-thumb archive-thumb--ui" style="padding:0;overflow:hidden;">
+                <img src="/works/3.png" alt="UI-макет приложения Smart Campus ID" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+              </div>
+              <div class="archive-card__body">
+                <h3 data-i18n="workFigmaTitle">Макет приложения «Smart Campus ID»</h3>
+                <dl class="work-meta">
+                  <div><dt data-i18n="workMetaType">Тип</dt><dd data-i18n="workFigmaType">Макет в Figma</dd></div>
+                  <div><dt data-i18n="workMetaStack">Стек</dt><dd data-i18n="workFigmaStack">Figma</dd></div>
+                  <div><dt data-i18n="workMetaAuthor">Автор / группа</dt><dd data-i18n="workFigmaAuthor">2 курс, группа ПО-24</dd></div>
+                </dl>
+                <p data-i18n="workFigmaText">Мобильный интерфейс студента КВКБ с цифровым QR/NFC-пропуском, электронным студенческим билетом и журналом успеваемости.</p>
+              </div>
+            </article>
+
+            <article class="archive-card" data-work-card data-work-type="3d">
+              <div class="archive-thumb archive-thumb--3d" style="padding:0;overflow:hidden;">
+                <img src="/works/4.jpg" alt="3D-модель учебной IT-лаборатории" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" />
+              </div>
+              <div class="archive-card__body">
+                <h3 data-i18n="workModelTitle">3D-модель учебной IT-лаборатории</h3>
+                <dl class="work-meta">
+                  <div><dt data-i18n="workMetaType">Тип</dt><dd data-i18n="workModelType">3D-модель</dd></div>
+                  <div><dt data-i18n="workMetaStack">Стек</dt><dd data-i18n="workModelStack">3ds Max</dd></div>
+                  <div><dt data-i18n="workMetaAuthor">Автор / группа</dt><dd data-i18n="workModelAuthor">2 курс, группа ПО-24</dd></div>
+                </dl>
+                <p data-i18n="workModelText">Трёхмерная модель компьютерного класса №304 с рабочими станциями, интерактивной доской, серверной стойкой и освещением.</p>
+              </div>
+            </article>
+
+            <article class="archive-card" data-work-card data-work-type="web">
+              <div class="archive-thumb archive-thumb--web" style="padding:0;overflow:hidden;">
+                <img src="/works/5.svg" alt="Облачное хранилище Cloud Box: список файлов, REST API и ИИ-ассистент" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" />
+              </div>
+              <div class="archive-card__body">
+                <h3 data-i18n="workCloudTitle">Облачное хранилище «Cloud Box»</h3>
+                <dl class="work-meta">
+                  <div><dt data-i18n="workMetaType">Тип</dt><dd data-i18n="workCloudType">Веб-сервис</dd></div>
+                  <div><dt data-i18n="workMetaStack">Стек</dt><dd data-i18n="workCloudStack">Python (Flask) · HTML · CSS · JavaScript</dd></div>
+                  <div><dt data-i18n="workMetaAuthor">Автор / группа</dt><dd data-i18n="workCloudAuthor">Даниил Касумов, ПО-32</dd></div>
+                </dl>
+                <p data-i18n="workCloudText">Облачное хранилище файлов со встроенным REST API для интеграции в свои проекты и ИИ-ассистентом, который помогает писать скрипты для API.</p>
+              </div>
+            </article>
+
+            <article class="archive-card" data-work-card data-work-type="ai">
+              <div class="archive-thumb archive-thumb--ai" style="padding:0;overflow:hidden;">
+                <img src="/works/6.jpg" alt="ИИ-помощник абитуриента Bukenov AI" style="width:100%;height:100%;object-fit:cover;object-position:top;display:block;" />
+              </div>
+              <div class="archive-card__body">
+                <h3 data-i18n="workAiTitle">ИИ-помощник абитуриента «Bukenov AI»</h3>
+                <dl class="work-meta">
+                  <div><dt data-i18n="workMetaType">Тип</dt><dd data-i18n="workAiType">ИИ-контент</dd></div>
+                  <div><dt data-i18n="workMetaStack">Стек</dt><dd data-i18n="workAiStack">ИИ-инструменты</dd></div>
+                  <div><dt data-i18n="workMetaAuthor">Автор / группа</dt><dd data-i18n="workAiAuthor">2 курс, группа ПО-24</dd></div>
+                </dl>
+                <p data-i18n="workAiText">Чат-бот приёмной комиссии с базой правил поступления 2026, калькулятором стипендии и пошаговой схемой подачи документов.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section qr-section" id="create" aria-labelledby="create-title">
+        <div class="section-shell">
+          <header class="section-head" data-reveal>
+            <div>
+              <p class="section-kicker" data-i18n="createKicker">04 · QR-КОД</p>
+              <h2 id="create-title"><span data-i18n="createTitleTop">Сайт в</span><em data-i18n="createTitleAccent">кармане</em></h2>
+            </div>
+            <p class="section-lead" data-i18n="createLead">Наведите камеру телефона на код, чтобы открыть презентацию. Адрес пока временный, до подключения домена.</p>
+          </header>
+
+          <div class="qr-feature" data-reveal>
+            <div class="qr-feature__card">
+              <div class="qr-scanner">
+                <span class="qr-corner qr-corner--tl" aria-hidden="true"></span>
+                <span class="qr-corner qr-corner--tr" aria-hidden="true"></span>
+                <span class="qr-corner qr-corner--bl" aria-hidden="true"></span>
+                <span class="qr-corner qr-corner--br" aria-hidden="true"></span>
+                <span class="qr-scanline" aria-hidden="true"></span>
+                <div class="qr-code" data-site-qr></div>
+              </div>
+              <p class="qr-feature__caption" data-i18n="qrCaption">Наведите камеру телефона</p>
+            </div>
+            <div class="qr-feature__copy">
+              <h3 data-i18n="qrTitle">Презентация всегда под рукой</h3>
+              <p data-i18n="qrText">QR-код ведёт на этот сайт. Отсканируйте его, чтобы открыть презентацию на телефоне.</p>
+              <p class="qr-feature__address"><span data-i18n="qrAddressLabel">Адрес:</span> <code data-site-qr-address>example.com/po-site</code></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="future-section" id="future" aria-labelledby="future-title">
+        <canvas class="tech-canvas" id="futureCanvas" aria-hidden="true"></canvas>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="section-shell future-content" data-reveal>
+          <p class="future-kicker" data-i18n="futureKicker">05 · 1 МИНУТА</p>
+          <h2 id="future-title"><span data-i18n="futureTitleTop">БУДУЩЕЕ</span><strong data-i18n="futureTitleBottom">СОЗДАЁТСЯ НАМИ</strong></h2>
+          <div class="future-copy">
+            <p data-i18n="futureSummary">За время презентации мы увидели, как код, дизайн, 3D и ИИ соединяются в одном цифровом продукте.</p>
+            <p data-i18n="futureProspects">В IT можно развиваться в разных направлениях: создавать интерфейсы, строить серверную часть, моделировать объекты или работать с данными и машинным обучением.</p>
+          </div>
+          <div class="future-tracks" aria-label="Карьерные направления" data-i18n-aria="futureTracksLabel">
+            <span data-i18n="trackFrontend">Фронтенд</span><span data-i18n="trackBackend">Бэкенд</span><span data-i18n="trackUiUx">UI/UX</span><span data-i18n="trackThreeD">3D</span><span data-i18n="trackMl">ML</span>
+          </div>
+          <div class="future-actions">
+            <a class="button button--gold" href="/speech.html" data-i18n="futureSpeechCta">Текст выступления →</a>
+            <button class="scene-button future-scene-toggle" type="button" data-scene-toggle aria-pressed="false">Пауза</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="/speech.html" data-i18n="footerSpeech">Открыть текст выступления</a>
+      <p data-i18n="footerNote">Интерактивная презентация специальности «Программное обеспечение»</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

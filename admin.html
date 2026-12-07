@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#04101d">
+    <title>Пульт ведущего | Мастер-класс</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/live/admin.css">
+  </head>
+  <body>
+    <header class="bar">
+      <div class="bar__title">
+        <h1>Пульт ведущего</h1>
+        <span class="conn" id="conn" data-state="connecting"><i></i><span id="connText">Подключение…</span></span>
+      </div>
+      <div class="bar__actions">
+        <a class="ghost" href="/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+        <button class="ghost" id="logout" type="button" hidden>Выйти</button>
+      </div>
+    </header>
+
+    <div class="toast" id="toast" role="alert" hidden></div>
+
+    <main class="layout">
+      <section class="login card" id="login" hidden>
+        <h2>Вход</h2>
+        <p class="hint">Писать в базу может только владелец проекта Firebase.</p>
+        <form id="loginForm" autocomplete="on">
+          <label>Почта<input id="email" type="email" autocomplete="username" required></label>
+          <label>Пароль<input id="password" type="password" autocomplete="current-password" required></label>
+          <button class="primary" type="submit">Войти</button>
+          <p class="form-error" id="loginError" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <div class="panel" id="panel" hidden>
+        <p class="warn" id="openWarn" hidden>
+          Сейчас запись в базу открыта всем, у кого есть ссылка. Для показа это нормально, но перед выступлением
+          лучше включить защиту: инструкция в <code>README-LIVE.md</code>.
+        </p>
+
+        <section class="card master">
+          <div>
+            <h2>Мастер-класс</h2>
+            <p class="hint" id="masterHint">Выключено: у зрителей сайт выглядит как обычно.</p>
+          </div>
+          <button class="switch" id="master" type="button" role="switch" aria-checked="false" aria-label="Мастер-класс идёт"><i></i></button>
+        </section>
+
+        <section class="card">
+          <h2>Сценарий</h2>
+          <p class="hint">Один клик меняет сразу несколько параметров на всех телефонах.</p>
+          <div class="grid" id="scenario"></div>
+        </section>
+
+        <section class="card">
+          <h2>Оформление</h2>
+          <div class="field"><span class="field__label">Тема</span><div class="seg" id="segTheme"></div></div>
+          <div class="field"><span class="field__label">Основной цвет</span>
+            <div class="swatches" id="swAccent"></div></div>
+          <div class="field"><span class="field__label">Дополнительный цвет</span>
+            <div class="swatches" id="swAccent2"></div></div>
+          <div class="field"><span class="field__label">Шрифт</span><div class="seg" id="segFont"></div></div>
+          <div class="field"><span class="field__label">Размер текста <output id="scaleOut">100%</output></span>
+            <input id="scale" type="range" min="90" max="125" step="5" value="100" aria-label="Размер текста"></div>
+          <div class="field"><span class="field__label">Язык</span><div class="seg" id="segLang"></div></div>
+        </section>
+
+        <section class="card">
+          <h2>Показать зрителям</h2>
+          <p class="hint">Телефоны с включённым «Следовать за ведущим» прокрутятся к разделу.</p>
+          <div class="grid grid--3" id="sections"></div>
+        </section>
+
+        <section class="card">
+          <h2>Баннер</h2>
+          <div class="field"><input id="bannerText" type="text" maxlength="140" placeholder="Текст для всех экранов" aria-label="Текст баннера"></div>
+          <div class="field"><span class="field__label">Цвет</span><div class="seg" id="segTone"></div></div>
+          <div class="row">
+            <button class="primary" id="bannerShow" type="button">Показать</button>
+            <button class="ghost" id="bannerHide" type="button">Скрыть</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Эффекты</h2>
+          <div class="row">
+            <button class="ghost" id="fxConfetti" type="button">🎉 Конфетти</button>
+            <button class="ghost" id="fxImpulse" type="button">⚡ Импульс</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Голосование зала</h2>
+          <div class="field"><span class="field__label">Что выбираем</span><div class="seg" id="segPoll"></div></div>
+          <div class="row">
+            <button class="primary" id="pollStart" type="button">Запустить</button>
+            <button class="ghost" id="pollClose" type="button" disabled>Закрыть</button>
+          </div>
+          <div class="results" id="results" aria-live="polite"></div>
+          <div class="row">
+            <button class="primary" id="pollApply" type="button" disabled>Применить победителя</button>
+            <button class="ghost" id="pollReset" type="button">Сбросить голоса</button>
+          </div>
+        </section>
+
+        <section class="card card--danger">
+          <h2>Сброс</h2>
+          <p class="hint">Выключит мастер-класс и вернёт сайт зрителей к обычному виду.</p>
+          <button class="ghost" id="resetAll" type="button">Сбросить всё</button>
+        </section>
+      </div>
+
+      <aside class="preview" aria-label="Предпросмотр экрана зрителя">
+        <div class="preview__head">
+          <strong>Экран зрителя</strong>
+          <button class="ghost" id="reloadPreview" type="button">Обновить</button>
+        </div>
+        <div class="phone"><iframe id="previewFrame" src="/" title="Предпросмотр сайта на телефоне" loading="lazy"></iframe></div>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/live/admin.js"></script>
+  </body>
+</html>

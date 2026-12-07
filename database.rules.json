@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "workshop": {
+      ".read": true,
+      ".write": "auth != null && auth.token.email == 'ВСТАВЬ_СВОЮ_ПОЧТУ@gmail.com'",
+      "votes": {
+        "$poll": {
+          "$client": {
+            ".write": "root.child('workshop/state/poll/open').val() === true && root.child('workshop/state/poll/id').val() === $poll",
+            ".validate": "newData.isString() && newData.val().length <= 16 && $client.length <= 40"
+          }
+        }
+      }
+    }
+  }
+}
